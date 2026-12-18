@@ -1,3 +1,334 @@
+#Build Basic Output Programs for Railway System#
+Train_Name ="Rajdhani-Expression";
+train_Number = 12951;
+train_Source = "Mumbai";
+train_Destination = "Delhi";
+Ticket_Price = 2450.75;
+
+print("-----Welcome to Indian Railway Reservation System----");
+print("Train-Name is:",Train_Name);
+print("Train-Number is:",train_Number);
+print("Train-Source is:",train_Source);
+print("Train-Destination is:",train_Destination);
+print("Train-Ticket Price is:",Ticket_Price);
+
+print(type(Train_Name));
+print(type(train_Number));
+print(type(train_Source));
+print(type(train_Destination));
+print(type(Ticket_Price));
+
+Passenger_name = "rahul-sharma";
+seat_Number = "B2-45";
+is_Confirmed = True;
+
+Ticket_Price_Integer=int(Ticket_Price);
+print(type(Ticket_Price));
+train_Number_String = str(train_Number);
+print(type(train_Number));
+
+print("------Simulating Ticket Confirmation Message:------")
+
+print("Passenger_name:-",Passenger_name);
+print("Seat_Number:-",seat_Number);
+print("Your Reservation is confirm:-",is_Confirmed);
+
+print("-------------------------------------------------")
+
+#Lab:-3)Store and Manage Ticket Data Using Variables#
+
+passenger_name = "Rahul Sharma"
+passenger_age = 28
+gender = "Male"
+mobile_number = 9876543210
+
+print("Passenger Name :", passenger_name)
+print("Passenger Age :", passenger_age)
+print("Gender :", gender)
+print("Mobile Number :", mobile_number)
+
+train_name = "Rajdhani Express"
+seat_number = "B2-45"
+ticket_price = 2450
+journey_date = "25-May-2026"
+
+print("Train Name :", train_name)
+print("Seat Number :", seat_number)
+print("Ticket Price :", ticket_price)
+print("Journey Date :", journey_date)
+
+number_of_passengers = 3
+ticket_price = 2450
+
+total_fare = number_of_passengers * ticket_price
+print("Total Fare :", total_fare)
+
+gst_percentage = 5
+
+gst_amount = (total_fare * gst_percentage) / 100
+print("GST Amount :", gst_amount)
+
+final_amount = total_fare + gst_amount
+print("Final Payable Amount :", final_amount)
+
+print("----------- Indian Railways Ticket -----------")
+print("Passenger Name :", passenger_name)
+print("Train Name 	:", train_name)
+print("Seat Number	:", seat_number)
+print("Journey Date   :", journey_date)
+print("Passengers 	:", number_of_passengers)
+print("Ticket Fare	:", total_fare)
+print("GST Amount 	:", gst_amount)
+print("Final Amount   :", final_amount)
+print("----------------------------------------------")
+
+# Lab4)_Implement Ticket Status Logic Using Conditions
+
+passenger_name = "Rahul Sharma"
+ticket_status = "Confirmed"
+
+if ticket_status == "Confirmed":
+ 	print("Ticket is Confirmed")
+  
+
+waiting_list = 3
+if waiting_list == 0:
+ 	print("Ticket Confirmed")
+else:
+ 	print("Ticket is in Waiting List")
+
+ticket_status = "RAC"
+if ticket_status == "Confirmed":
+ 	print("Seat Allocated Successfully")
+elif ticket_status == "RAC":
+ 	print("Partial Reservation Available")
+else:
+ 	print("Ticket is in Waiting List")
+  
+age = 65
+if age >= 60:
+ 	print("Passenger Eligible for Senior Citizen Discount")
+  
+age = 65
+is_ticket_confirmed = True
+if age >= 60 and is_ticket_confirmed == True:
+ 	print("Passenger eligible for Senior Citizen Benefits")
+  
+ticket_status = "Confirmed"
+payment_status = "Paid"
+
+if ticket_status == "Confirmed" and payment_status == "Paid":
+ 	print("Ticket Successfully Booked")
+elif ticket_status == "RAC":
+ 	print("Partial Seat Reservation Available")
+else:
+ 	print("Booking Pending")
+  
+#Lab5_Apply Conditional Logic for Reservation Rules
+
+passenger_age = 25
+ticket_confirmed = True
+
+if passenger_age >= 18 and ticket_confirmed:
+   print("Passenger Eligible for Travel")
+
+confirmed_seat = False
+rac_seat = True
+
+if confirmed_seat or rac_seat:
+   print("Reservation Available")
+
+ticket_cancelled = False
+if not ticket_cancelled:
+   print("Ticket is Active")
+   
+passenger_age = 65
+payment_completed = True
+
+if passenger_age >= 60 and payment_completed:
+   print("Senior Citizen Reservation Approved")
+
+available_seats = 5
+payment_status = True
+
+if available_seats > 0 and payment_status:
+   print("Ticket Confirmed Successfully")
+else:
+   print("Reservation Failed")
+
+valid_id_proof = True
+booking_time_valid = True
+
+if valid_id_proof and booking_time_valid:
+   print("Tatkal Booking Allowed")
+else:
+   print("Tatkal Booking Denied")
+   
+passenger_name = "Rahul Sharma"
+passenger_age = 30
+available_seats = 2
+payment_completed = True
+ticket_cancelled = False
+
+if (
+   passenger_age >= 18 and
+   available_seats > 0 and
+   payment_completed and
+   not ticket_cancelled
+):
+   print("===================================")
+   print(" Indian Railways Reservation ")
+   print("===================================")
+   print("Passenger Name :", passenger_name)
+   print("Reservation Status : Confirmed")
+else:
+   print("Reservation Failed")
+
+#Lab6_Simulate Seat Availability Using Loops
+
+total_seats = 5
+
+while total_seats > 0:
+    print("Seat Booked Successfully")
+    print("Remaining Seats:", total_seats - 1)
+    total_seats -= 1
+
+print("All Seats Are Filled")
+
+print("Available Seat Numbers:")
+
+for seat in range(1, 11):
+    print("Seat Number:", seat)
+
+total_seats = 5
+
+for booking in range(1, 10):
+
+    if booking > total_seats:
+        print("No Seats Available")
+        break
+
+    if booking == 3:
+        print("Checking Special Reservation")
+        continue
+
+    pass
+
+    print("Seat", booking, "Booked Successfully")
+
+#Lab7_Process Ticket Information Using String Operations
+
+passenger_name = "  rahul sharma  "
+train_name = "rajdhani express"
+
+print("Original Passenger Name:", passenger_name)
+
+print("Uppercase Name:", passenger_name.upper())
+
+print("Formatted Name:", passenger_name.strip().title())
+
+print("Train Name:", train_name.upper())
+
+updated_train = train_name.replace("rajdhani", "Vande Bharat")
+
+print("Updated Train Name:", updated_train)
+
+passenger_name = "Priya Patel"
+train_number = 12951
+seat_number = "B2-45"
+fare = 1250
+
+print(f"Passenger Name : {passenger_name}")
+print(f"Train Number   : {train_number}")
+print(f"Seat Number    : {seat_number}")
+print(f"Ticket Fare    : ₹{fare}")
+
+ticket_id = "WRB24567"
+
+zone = ticket_id[0:2]
+
+coach = ticket_id[2:4]
+
+ticket_number = ticket_id[4:]
+
+print("Ticket ID:", ticket_id)
+
+print("Railway Zone:", zone)
+
+print("Coach Number:", coach)
+
+print("Ticket Number:", ticket_number)
+
+#Lab8_ Manage Reservation Data Using Lists
+
+passengers = ["Rahul Sharma", "Priya Patel", "Amit Verma"]
+
+print("Passenger Reservation List:")
+print(passengers)
+
+print("\nFirst Passenger:", passengers[0])
+
+print("Second Passenger:", passengers[1])
+
+print("Third Passenger:", passengers[2])
+
+passengers = ["Rahul Sharma", "Priya Patel", "Amit Verma"]
+
+print(passengers)
+passengers.append("Sneha Joshi")
+print(passengers)
+
+passengers.insert(1, "Rohan Mehta")
+print(passengers)
+
+removed_passenger = passengers.pop(2)
+print(passengers)
+
+print("\nUpdated Reservation List:")
+print(passengers)
+
+# Lab9_ Handle Train Data Using Dictionaries
+
+train = {
+    "Train_Number": 12951,
+    "Train_Name": "Mumbai Rajdhani Express",
+    "Source": "Mumbai",
+    "Destination": "Delhi",
+    "Available_Seats": 120
+}
+
+print("Train Information:")
+print(train)
+
+print("\nTrain Number:", train["Train_Number"])
+print("Train Name:", train["Train_Name"])
+print("Source Station:", train["Source"])
+print("Destination Station:", train["Destination"])
+print("Available Seats:", train["Available_Seats"])
+
+train = {
+    "Train_Number": 12951,
+    "Train_Name": "Mumbai Rajdhani Express",
+    "Available_Seats": 120
+}
+
+print(train)
+
+print("Train Name:", train["Train_Name"])
+print("Available Seats:", train["Available_Seats"])
+
+train["Available_Seats"] = 95
+print(train)
+
+train.update({"Platform": 4})
+print(train)
+
+train.pop("Platform")
+print(train)
+
+print("\nUpdated Train Record:")
+print(train)
+
 #Lab10_Apply Comprehension Techniques for Data Processing
 
 seats = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
