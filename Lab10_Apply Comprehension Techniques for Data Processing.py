@@ -500,7 +500,7 @@ final_booking(
    "B1-22",
    "B1-23")
 
-# Apply Functional Programming for Data Handling
+# Lab 13:- Apply Functional Programming for Data Handling
 
 ticket_fares = [2500, 800, 3200, 600]
 
@@ -583,4 +583,69 @@ for index, data in enumerate(reservation_data):
    print("Final Fare :", final_fare)
    print("-----------------------------------")
    
+
+# Lab 14:- Design Railway System Using Classes and Objects
+
+class Train:
+
+   train_name = "Rajdhani Express"
+   source_station = "Mumbai"
+   destination_station = "Delhi"
+
+train1 = Train()
+
+print("Train Name :", train1.train_name)
+print("Source Station :", train1.source_station)
+print("Destination Station :", train1.destination_station)
+
+class Passenger:
+
+    passenger_name = "Rahul Sharma"
+    seat_number = "B1-21"
+
+    def display_ticket(self):
+
+        print("Passenger Name :", self.passenger_name)
+        print("Seat Number :", self.seat_number)
+        print("Reservation Confirmed")
+        
+
+passenger1 = Passenger()
+
+class Reservation:
+
+   train_name = "Shatabdi Express"
+
+   def reservation_status(self):
+     print("Reservation Confirmed")
+
+ticket1 = Reservation()
+ticket2 = Reservation()
+
+print(ticket1.train_name)
+ticket1.reservation_status()
+
+print(ticket2.train_name)
+ticket2.reservation_status()
+
+class RailwayReservation:
+
+   train_name = "Rajdhani Express"
+   passenger_name = "Priya Singh"
+   seat_number = "A1-21"
+   ticket_price = 2450
+
+   def display_ticket(self):
+
+       print("===================================")
+       print(" Railway Reservation Ticket ")
+       print("===================================")
+       print("Passenger Name :", self.passenger_name)
+       print("Train Name :", self.train_name)
+       print("Seat Number :", self.seat_number)
+       print("Ticket Price :", self.ticket_price)
+       print("Reservation Status : Confirmed")
+
+ticket = RailwayReservation()
+ticket.display_ticket()
 
