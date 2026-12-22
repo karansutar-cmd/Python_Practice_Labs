@@ -599,25 +599,24 @@ print("Source Station :", train1.source_station)
 print("Destination Station :", train1.destination_station)
 
 class Passenger:
+      passenger_name = "Rahul Sharma"
+      seat_number = "B1-21"
 
-    passenger_name = "Rahul Sharma"
-    seat_number = "B1-21"
+      def display_ticket(self):
 
-    def display_ticket(self):
+         print("Passenger Name :", self.passenger_name)
+         print("Seat Number :", self.seat_number)
+         print("Reservation Confirmed")
 
-        print("Passenger Name :", self.passenger_name)
-        print("Seat Number :", self.seat_number)
-        print("Reservation Confirmed")
-        
 
 passenger1 = Passenger()
 
 class Reservation:
 
-   train_name = "Shatabdi Express"
+      train_name = "Shatabdi Express"
 
-   def reservation_status(self):
-     print("Reservation Confirmed")
+      def reservation_status(self):
+         print("Reservation Confirmed")
 
 ticket1 = Reservation()
 ticket2 = Reservation()
@@ -637,15 +636,80 @@ class RailwayReservation:
 
    def display_ticket(self):
 
-       print("===================================")
-       print(" Railway Reservation Ticket ")
-       print("===================================")
-       print("Passenger Name :", self.passenger_name)
-       print("Train Name :", self.train_name)
-       print("Seat Number :", self.seat_number)
-       print("Ticket Price :", self.ticket_price)
-       print("Reservation Status : Confirmed")
+      print("===================================")
+      print(" Railway Reservation Ticket ")
+      print("===================================")
+      print("Passenger Name :", self.passenger_name)
+      print("Train Name :", self.train_name)
+      print("Seat Number :", self.seat_number)
+      print("Ticket Price :", self.ticket_price)
+      print("Reservation Status : Confirmed")
 
 ticket = RailwayReservation()
 ticket.display_ticket()
 
+# Lab 15:- Implement Advanced OOP Concepts for System Design
+
+class RailwayReservation:
+
+   def __init__(self,passenger_name,train_name,seat_number):
+
+      self.passenger_name = passenger_name
+      self.train_name = train_name
+      self.seat_number = seat_number
+
+ticket1 = RailwayReservation("Rahul Sharma","Rajdhani Express","A1-21")
+
+print(ticket1.passenger_name)
+print(ticket1.train_name)
+print(ticket1.seat_number)
+
+class Reservation:
+         def __init__(self,passenger_name,seat_number):
+
+               self.passenger_name = passenger_name
+               self.seat_number = seat_number
+
+         def display_ticket(self):
+
+               print("Passenger :", self.passenger_name)
+               print("Seat Number :", self.seat_number)
+               print("-----------------------------------")
+
+ticket1 = Reservation("Rahul Sharma","B1-21")
+
+ticket2 = Reservation("Priya Singh","B1-22")
+
+ticket3 = Reservation("Amit Verma","B1-23")
+
+ticket1.display_ticket()
+ticket2.display_ticket()
+ticket3.display_ticket()
+
+class RailwayReservation:
+
+      def __init__(self,passenger_name,train_name,seat_number,ticket_price):
+
+            self.passenger_name = passenger_name
+            self.train_name = train_name
+            self.seat_number = seat_number
+            self.ticket_price = ticket_price
+            print("Reservation Created Successfully")
+
+      def display_ticket(self):
+
+         print("===================================")
+         print(" Railway Reservation Ticket ")
+         print("===================================")
+         print("Passenger Name :", self.passenger_name)
+         print("Train Name :", self.train_name)
+         print("Seat Number :", self.seat_number)
+         print("Ticket Price :", self.ticket_price)
+
+      def __del__(self):
+         print("Reservation Cancelled")
+
+ticket1 = RailwayReservation("Neha Kapoor","Rajdhani Express","A1-25",2450)
+
+ticket1.display_ticket()
+del ticket1
