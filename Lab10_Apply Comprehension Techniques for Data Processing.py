@@ -713,3 +713,138 @@ ticket1 = RailwayReservation("Neha Kapoor","Rajdhani Express","A1-25",2450)
 
 ticket1.display_ticket()
 del ticket1
+
+#-- Lab:-16)Validate Ticket Data Using Regular Expressions
+
+import re
+
+def validate_pnr(pnr):
+   pattern = r'^\d{8}$'
+   if re.fullmatch(pattern, pnr):
+    print("Valid PNR :", pnr)
+   else:
+    print("Invalid PNR :", pnr)
+
+validate_pnr("43821756")   # Valid
+validate_pnr("6793452")    # Invalid - only 7 digits
+validate_pnr("8120AB63")   # Invalid - contains letters
+validate_pnr("81204763")   # Valid
+
+import re
+
+def validate_seat(seat):
+   pattern = r'^[A-Z][0-9]{1,2}$'
+   if re.fullmatch(pattern, seat):
+    print("Valid Seat Number :", seat)
+   else:
+     print("Invalid Seat Number :", seat)
+     
+validate_seat("B4")    # Valid
+validate_seat("A12")   # Valid
+validate_seat("D23")   # Valid
+validate_seat("b4")    # Invalid - lowercase letter
+validate_seat("23B")   # Invalid - wrong order
+validate_seat("A")     # Invalid - missing digit
+
+import re
+
+def extract_train_numbers(text):
+    pattern = r'\b[0-9]{4,5}\b'
+    results = re.findall(pattern, text)
+    print("Train Numbers Found :", results)
+    return results
+ 
+
+text = """
+Booking confirmed for train 12951 Mumbai Rajdhani Express.
+Passenger on train 12301 from Howrah to Delhi.
+Train 12657 Bangalore Mail is on waitlist.
+Coach number 4 berth 21 is assigned.
+Train 19019 Dehradun Express departs at 06:20.
+"""
+
+extract_train_numbers(text)
+
+import re
+
+class TicketValidator:
+
+   def __init__(self, pnr, train_no, seat, fare):
+      self.pnr      = pnr
+      self.train_no = train_no
+      self.seat     = seat
+      self.fare     = fare
+   def validate(self):
+        print("=" * 40)
+        print("   IndRail Ticket Validation Report")
+        print("=" * 40)
+ 
+        # Validate PNR - exactly 8 digits
+        if re.fullmatch(r'[0-9]{8}', self.pnr):
+            print("PNR      :", self.pnr, "-> VALID")
+        else:
+            print("PNR      :", self.pnr, "-> INVALID")
+ 
+        # Validate Train Number - 4 or 5 digits
+        if re.fullmatch(r'[0-9]{4,5}', self.train_no):
+            print("Train No :", self.train_no, "-> VALID")
+        else:
+            print("Train No :", self.train_no, "-> INVALID")
+ 
+import re
+ 
+class TicketValidator:
+ 
+    def __init__(self, pnr, train_no, seat, fare):
+        self.pnr      = pnr
+        self.train_no = train_no
+        self.seat     = seat
+        self.fare     = fare
+ 
+    def validate(self):
+        print("=" * 40)
+        print("   IndRail Ticket Validation Report")
+        print("=" * 40)
+ 
+        # Validate PNR - exactly 8 digits
+        if re.fullmatch(r'[0-9]{8}', self.pnr):
+            print("PNR      :", self.pnr, "-> VALID")
+        else:
+            print("PNR      :", self.pnr, "-> INVALID")
+ 
+        # Validate Train Number - 4 or 5 digits
+        if re.fullmatch(r'[0-9]{4,5}', self.train_no):
+            print("Train No :", self.train_no, "-> VALID")
+        else:
+            print("Train No :", self.train_no, "-> INVALID")
+ 
+        # Validate Seat - one uppercase letter + 1 or 2 digits
+        if re.fullmatch(r'[A-Z][0-9]{1,2}', self.seat):
+            print("Seat     :", self.seat, "-> VALID")
+        else:
+            print("Seat     :", self.seat, "-> INVALID")
+ 
+        # Validate Fare - digits only, 2 to 4 digits
+        if re.fullmatch(r'[0-9]{2,4}', self.fare):
+            print("Fare     :", self.fare, "-> VALID")
+        else:
+            print("Fare     :", self.fare, "-> INVALID")
+ 
+        print("=" * 40)
+ticket1 = TicketValidator("43821756", "12951", "B4",  "880")
+ticket2 = TicketValidator("6793452",  "1230X", "b12", "XX")
+
+ticket1.validate()
+ticket2.validate()
+
+try:
+    fare_amount = int(ticket1.fare)
+    print("Ticket 1 Fare Conversion : SUCCESS")
+except ValueError:
+    print("Ticket 1 Fare Conversion : FAILED")
+
+try:
+    fare_amount = int(ticket2.fare)
+    print("Ticket 2 Fare Conversion : SUCCESS")
+except ValueError:
+    print("Ticket 2 Fare Conversion : FAILED")
